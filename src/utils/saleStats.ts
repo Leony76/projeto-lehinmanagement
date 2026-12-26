@@ -1,8 +1,9 @@
-import { $Enums, Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
+import { Status } from "./status";
 
 type SaleStatsGroup = {
   order: {
-    status: $Enums.Status;
+    status: Status;
   };
   price: Prisma.Decimal;
   quantity: number;

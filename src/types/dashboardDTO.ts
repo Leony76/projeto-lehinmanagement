@@ -75,12 +75,12 @@ export interface AdminDashboardStatsDTO {
   sellers: {
     averageEarn: number;
     dailyEarn: number;
-    mostSoldCategory: [Category, number];
+    mostSoldCategory: [Category, number] | null;
     mostSoldProduct: {
       id: number;
       name: string;
       quantity: number;
-    };
+    } | null;
     salesByCategory: {
       category: Category;
       total: number;
@@ -96,7 +96,7 @@ export interface AdminDashboardStatsDTO {
         id: number;
         name: string;
         quantity: number;
-      };
+      } | null;
     }
   }
 
@@ -111,7 +111,7 @@ export interface AdminDashboardStatsDTO {
         id: number;
         name: string;
         quantity: number;
-      };
+      } | null;
     };
   }
 }

@@ -6,12 +6,16 @@ import { Resend } from "resend";
 const resend = new Resend(process.env.RESEND_API_KEY || "TEMP_KEY");
 
 export const auth = betterAuth({
+  baseURL: process.env.BETTER_AUTH_URL,
+
   trustedOrigins: [
-    process.env.NEXT_PUBLIC_APP_URL!,
-    "http://localhost:3000",
-    "http://192.168.0.5:3000",
-    "https://unvascularly-unriskable-mable.ngrok-free.dev"
-  ],
+    process.env.PC_APP_URL!,
+    process.env.MOBILE_APP_URL!,
+    process.env.NGROK_APP_URL!,
+  ].filter((origin): origin is string =>
+    Boolean(origin) &&
+    !origin.includes('your-domain')
+  ),
 
   emailAndPassword: {
     enabled: true,
@@ -21,7 +25,7 @@ export const auth = betterAuth({
         return;
       }
       
-      const url = `${process.env.NEXT_PUBLIC_APP_URL}/login/reset-password?token=${data.token}`;
+      const url = `${process.env.APP_URL}/login/reset-password?token=${data.token}`;
        
       await resend.emails.send({
         from: "onboarding@resend.dev",
