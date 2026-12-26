@@ -1,6 +1,8 @@
 import { getUsers } from '@/src/services/users';
 import Users from './Users';
 
+export const dynamic = 'force-dynamic';
+
 const UsersPage = async() => {
 
   const { admins, customers, sellers } = await getUsers();

@@ -6,7 +6,7 @@ type UseImageUploadFormReturn = {
   imageFile: File | null;
   preview: string | null;
   imageError: string | null;
-  fileInputRef: React.RefObject<HTMLInputElement>;
+  fileInputRef: React.RefObject<HTMLInputElement | null>;
   openFileDialog: () => void;
   onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   validateImage: () => boolean;

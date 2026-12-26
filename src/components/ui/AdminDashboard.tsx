@@ -32,15 +32,15 @@ const AdminDashboard = ({data}:Props) => {
     <div className="grid grid-cols-2 gap-4 mx-2 my-4">
       <InfoCard 
         title={"Clientes"} 
-        content={data.usersCount.customers}
+        content={data.usersCount.customers || 0}
       />
       <InfoCard 
         title={"Vendedores"} 
-        content={data.usersCount.sellers}
+        content={data.usersCount.sellers || 0}
       />
       <InfoCard 
         colSpanFull title={"Administradores do sistema"} 
-        content={data.usersCount.admins}
+        content={data.usersCount.admins || 0}
       />
     </div>
 
@@ -56,7 +56,7 @@ const AdminDashboard = ({data}:Props) => {
           content: 'text-ui-money !text-base',
           title: 'text-[17px]'
         }} 
-        content={formatCurrency(data.sellers.averageEarn)}
+        content={formatCurrency(data.sellers.averageEarn || 0)}
       />
       <InfoCard 
         title={"Vendas diárias"} 
@@ -64,16 +64,18 @@ const AdminDashboard = ({data}:Props) => {
           content: 'text-ui-money !text-base',
           title: 'text-[15px]'
         }} 
-        content={formatCurrency(data.sellers.dailyEarn)}
+        content={formatCurrency(data.sellers.dailyEarn || 0)}
       />
-      <InfoCard 
-        title={"Produto mais vendido"} 
-        colSpanFull 
-        content={data.sellers.mostSoldProduct.name}
+
+      <InfoCard
+        colSpanFull
+        title={"Produto mais vendido"}
+        content={data.sellers.mostSoldProduct?.name ?? "Nenhuma venda feita"}
       />
+
       <InfoCard 
         colSpanFull title={"Categoria mais vendida"} 
-        content={data.sellers.mostSoldCategory[0]
+        content={data.sellers.mostSoldCategory?.[0]
           ? CATEGORY_LABEL_MAP[data.sellers.mostSoldCategory[0]]
           : 'Nenhuma venda feita'
         }
@@ -89,28 +91,28 @@ const AdminDashboard = ({data}:Props) => {
     <div className="grid grid-cols-2 gap-4 mx-2 my-4 mb-6">
       <InfoCard 
         title={"Feitos"} 
-        content={data.customers.orders.done}
+        content={data.customers.orders.done || 0}
       />
       <InfoCard 
         title={"Pendentes"} 
-        content={data.customers.orders.pending}
+        content={data.customers.orders.pending || 0}
       />
       <InfoCard 
         title={"Aprovados"} 
-        content={data.customers.orders.approved}
+        content={data.customers.orders.approved || 0}
       />
       <InfoCard 
         title={"Rejeitados"} 
-        content={data.customers.orders.rejected}
+        content={data.customers.orders.rejected || 0}
       />
       <InfoCard 
         title={"Gasto médio"} 
         style={{content: 'text-ui-money !text-base', title: 'text-[17px]'}} 
-        content={formatCurrency(data.customers.orders.averageExpediture)}
+        content={formatCurrency(data.customers.orders.averageExpediture || 0)}
       />
-      <InfoCard 
-        title={"Mais feito"} 
-        content={data.customers.orders.mostOrderedProduct.name}
+      <InfoCard
+        title={"Mais feito"}
+        content={data.customers.orders.mostOrderedProduct?.name ?? "Nenhum pedido feito"}
       />
     </div>
 
@@ -121,29 +123,29 @@ const AdminDashboard = ({data}:Props) => {
     <div className="grid grid-cols-2 gap-4 mx-2 my-4 mb-6">
       <InfoCard 
         title={"Feitos"} 
-        content={data.sellers.orders.done}
+        content={data.sellers.orders.done || 0}
       />
       <InfoCard 
         title={"Pendentes"} 
-        content={data.sellers.orders.pending}
+        content={data.sellers.orders.pending || 0}
       />
       <InfoCard 
         title={"Aprovados"} 
-        content={data.sellers.orders.approved}
+        content={data.sellers.orders.approved || 0}
       />
       <InfoCard 
         title={"Rejeitados"} 
-        content={data.sellers.orders.rejected}
+        content={data.sellers.orders.rejected || 0}
       />
       <InfoCard 
         title={"Gasto médio"} 
         style={{content: 'text-ui-money !text-base', title: 'text-[17px]'}} 
-        content={formatCurrency(data.sellers.orders.averageExpenditure)}
+        content={formatCurrency(data.sellers.orders.averageExpenditure || 0)}
       />
-      <InfoCard 
-        title={"Mais feito"} 
-        content={data.sellers.orders.mostOrderedProduct.name}
-    />
+      <InfoCard
+        title={"Mais feito"}
+        content={data.sellers.orders.mostOrderedProduct?.name ?? "Nenhum pedido feito"}
+      />
     </div>
     </>
   )
